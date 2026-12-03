@@ -19,3 +19,14 @@ python3 Math/专项练习/tools/make_print_pdf.py
 ```
 
 脚本会覆盖写入 `Math/专项练习/冲90-第1周-打印版.pdf`。
+
+## 第 1 周 Day2 巩固（针对错题）
+
+| 文件 | 说明 |
+|------|------|
+| [`冲90-第1周-Day2巩固.md`](./冲90-第1周-Day2巩固.md) | 含折叠家长答案 |
+| [`冲90-第1周-Day2巩固-打印版.pdf`](./冲90-第1周-Day2巩固-打印版.pdf) | A4；竖式大空格；除号 ➗ |
+
+```bash
+python3 Math/专项练习/tools/make_day2_review_pdf.py   # 依赖 reportlab；➗ 图见 tools/assets/
+```
