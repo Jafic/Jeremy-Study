@@ -30,3 +30,14 @@ python3 Math/专项练习/tools/make_print_pdf.py
 ```bash
 python3 Math/专项练习/tools/make_day2_review_pdf.py   # 依赖 reportlab；➗ 图见 tools/assets/
 ```
+
+## 第 1 周 Day3 当天加练（1 页：看符号 + 混排纠错 + 0/6 书写）
+
+| 文件 | 说明 |
+|------|------|
+| [`冲90-第1周-Day3加练.md`](./冲90-第1周-Day3加练.md) | 练习 1 页，含折叠家长答案 |
+| [`冲90-第1周-Day3加练-打印版.pdf`](./冲90-第1周-Day3加练-打印版.pdf) | A4：练习 1 页 + 答案 1 页；竖式大空格；除号 ➗ |
+
+```bash
+python3 Math/专项练习/tools/make_day3_review_pdf.py   # 复用 day2 脚本的字体与 ➗ 图
+```
