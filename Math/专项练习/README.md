@@ -54,3 +54,16 @@ python3 Math/专项练习/tools/make_day3_review_pdf.py   # 复用 day2 脚本�
 ```bash
 python3 Math/专项练习/tools/make_day5_review_pdf.py   # 复用 day2 脚本的字体与 ➗ 图
 ```
+
+## 第 1 周 Day5 当天加练 B（1 页：隔 0 + 专盯 9−3=6）
+
+| 文件 | 说明 |
+|------|------|
+| [`冲90-第1周-Day5加练-B.md`](./冲90-第1周-Day5加练-B.md) | 练习 1 页，含折叠家长答案 |
+| [`冲90-第1周-Day5加练-B-打印版.pdf`](./冲90-第1周-Day5加练-B-打印版.pdf) | A4：练习 1 页 + 答案 1 页；竖式大空格 |
+
+针对「借完十位是 9，减数为 3」易写成 3（与 `3×3` 串味）。口算/竖式均为 `x0x−x3x` 变式；少量订正+验算；不夹杂单位换算。
+
+```bash
+python3 Math/专项练习/tools/make_day5b_review_pdf.py   # 复用 day2 脚本的字体与大空格竖式
+```
