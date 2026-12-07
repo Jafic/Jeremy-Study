@@ -41,3 +41,16 @@ python3 Math/专项练习/tools/make_day2_review_pdf.py   # 依赖 reportlab；�
 ```bash
 python3 Math/专项练习/tools/make_day3_review_pdf.py   # 复用 day2 脚本的字体与 ➗ 图
 ```
+
+## 第 1 周 Day5 当天加练（1 页：十位是 0 的退位减）
+
+| 文件 | 说明 |
+|------|------|
+| [`冲90-第1周-Day5加练.md`](./冲90-第1周-Day5加练.md) | 练习 1 页，含折叠家长答案 |
+| [`冲90-第1周-Day5加练-打印版.pdf`](./冲90-第1周-Day5加练-打印版.pdf) | A4：练习 1 页 + 答案 1 页；竖式大空格；除号 ➗ |
+
+针对 Day5 小测回潮：`702−435`（与 Day2 同错）、`825−639`、`4厘米−6毫米`。大半页隔 0 / 连续退位；少量换算后再减与看符号。
+
+```bash
+python3 Math/专项练习/tools/make_day5_review_pdf.py   # 复用 day2 脚本的字体与 ➗ 图
+```
