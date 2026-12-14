@@ -4,6 +4,7 @@
 重点：除法口算/比大小/竖式落位；解决问题轮换（人数、往返、重叠、壶差倍、等量代换）。
 复用 make_day2_review_pdf.py 的字体、➗ 图片嵌入（assets/divide_u2797.png）。
 卷面除号一律为 U+2797（➗）。竖式除法用偏大空白框。
+解决问题作答虚线行距明显加大（约 8～16mm），便于三年级手写列式。
 
 依赖：reportlab
 输出：Math/专项练习/冲90-第2周-打印版.pdf
@@ -68,13 +69,21 @@ def oral_row(c, y: float, items: list[tuple[int, str]], col_w: float = 60 * mm) 
     return y - 7.2 * mm
 
 
-def dash_line(c, y: float) -> float:
+def dash_line(c, y: float, step: float = 9 * mm) -> float:
+    """作答虚线；默认行距约 9mm，便于三年级手写列式。"""
     c.setStrokeGray(0.55)
     c.setDash(1.2, 1.2)
     c.line(LM + 3 * mm, y + 1.2 * mm, RM - 2 * mm, y + 1.2 * mm)
     c.setDash()
     c.setStrokeGray(0)
-    return y - 4.5 * mm
+    return y - step
+
+
+def answer_block(c, y: float, n: int = 3, step: float = 9 * mm) -> float:
+    """连续 n 条作答虚线。"""
+    for _ in range(n):
+        y = dash_line(c, y, step)
+    return y
 
 
 def day_header(c, title: str, focus: str) -> float:
@@ -114,7 +123,7 @@ def draw_cover(c):
     y -= 8 * mm
     tips = [
         "1. 打印练习页（第 2–6 页）。答案页（最后）单独打印或先不发给孩子。",
-        "2. 建议单面打印；竖式空格已放大，便于手写与验算。",
+        "2. 建议单面打印；竖式与应用题作答空格均已放大，便于手写与验算。",
         "3. 每天约 15～20 分钟：口算 → 竖式 → 比大小/填空 → 解决问题。",
         "4. 竖式除法：商写满每一位；验算 商×除数(+余数)=被除数。",
         "5. 错题旁写错因：漏位 / 人数漏算 / 往返未×2 / 重叠反了 / 壶只减1杯 / 桥断了。",
@@ -173,11 +182,10 @@ def draw_day1(c):
 
     y = section(c, y, "D. 解决问题")
     put(c, LM, y, "(16) 亮亮和 5 名同学一共折了 312 只纸鹤。平均每人折 50 只吗？", 11.5)
-    y -= 6.5 * mm
+    y -= 8 * mm
     put(c, LM + 3 * mm, y, "先：一共 ______ 人。再判断并简要说明：", 11)
-    y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
+    y -= 11 * mm
+    y = answer_block(c, y, n=5, step=16 * mm)
 
     footer(c, 2, f"{FOOT} Day1　人数=1+n；竖式验算")
     c.showPage()
@@ -204,18 +212,16 @@ def draw_day2(c):
 
     y = section(c, y, "C. 解决问题")
     put(c, LM, y, "(13) 家离学校 460 米。走出 120 米忘带课本，回家拿了再去学校。一共走了多少米？", 11)
-    y -= 5.5 * mm
+    y -= 7 * mm
     put(c, LM + 3 * mm, y, "提示：出去又回来是 ×2，还要加上完整一趟到学校。", 9.5)
+    y -= 10 * mm
+    y = answer_block(c, y, n=4, step=13.5 * mm)
     y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
-    y -= 1 * mm
     put(c, LM, y, "(14) 3 根同样长木棒捆成总长 25 分米，重叠 2 处各 1 分米。每根长多少分米？", 11)
-    y -= 5.5 * mm
+    y -= 7 * mm
     put(c, LM + 3 * mm, y, "先画简图：几根、几处重叠。", 9.5)
-    y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
+    y -= 10 * mm
+    y = answer_block(c, y, n=4, step=13.5 * mm)
 
     footer(c, 3, f"{FOOT} Day2　往返×2+全程；重叠画图")
     c.showPage()
@@ -242,16 +248,14 @@ def draw_day3(c):
 
     y = section(c, y, "C. 解决问题（重叠：先画简图数清重叠处）")
     put(c, LM, y, "(13) 4 根同样长木棒接成总长 30 分米，重叠 3 处各 2 分米。每根长多少分米？", 11)
+    y -= 10 * mm
+    y = answer_block(c, y, n=4, step=13.5 * mm)
     y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
-    y -= 1 * mm
     put(c, LM, y, "(14) 5 块积木每块 9 厘米，连接处每处重叠 1 厘米。接成一条总长多少厘米？", 11)
-    y -= 5.5 * mm
+    y -= 7 * mm
     put(c, LM + 3 * mm, y, "拼插求总长：每块×块数 − 重叠×(块数−1)。", 9.5)
-    y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
+    y -= 10 * mm
+    y = answer_block(c, y, n=4, step=13.5 * mm)
 
     footer(c, 4, f"{FOOT} Day3　商中间有0；重叠/拼插")
     c.showPage()
@@ -283,44 +287,48 @@ def draw_day4(c):
 
     y = section(c, y, "C. 解决问题")
     put(c, LM, y, "(15) 空壶倒入 2 杯水连壶 480 克；倒入 4 杯连壶 860 克。每杯？空壶？", 11)
-    y -= 5.5 * mm
+    y -= 7 * mm
     put(c, LM + 3 * mm, y, "差倍：两次差 = 多倒杯数 × 每杯；壶重 = 连壶 − 杯数×每杯。", 9.5)
-    y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
-    y -= 1 * mm
+    y -= 10 * mm
+    y = answer_block(c, y, n=4, step=12.5 * mm)
+    y -= 4 * mm
     put(c, LM, y, "(16) 2 黄竹条总长 = 4 蓝；3 蓝 = 6 红。1 黄等于几根红？（写出中间桥）", 11)
-    y -= 5.5 * mm
+    y -= 7 * mm
     put(c, LM + 3 * mm, y, "先求 1 蓝 = ? 红，再代入。一步一行写。", 9.5)
-    y -= 5 * mm
-    y = dash_line(c, y)
-    y = dash_line(c, y)
-    y = dash_line(c, y)
+    y -= 10 * mm
+    y = answer_block(c, y, n=5, step=11.5 * mm)
 
     footer(c, 5, f"{FOOT} Day4　壶差倍；等量代换写桥")
     c.showPage()
 
 
+def oral_row_tight(c, y: float, items: list[tuple[int, str]], col_w: float = 60 * mm) -> float:
+    for i, (n, expr) in enumerate(items):
+        x = LM + i * col_w
+        put(c, x, y, f"({n})", 10)
+        put(c, x + 8 * mm, y, f"{expr} = ______", 12)
+    return y - 6.2 * mm
+
+
 def draw_day5(c):
     y = day_header(c, "Day 5｜本周小测（约 15～18 分钟）", "总分 35 分 · 目标建议 ≥ 28 分 · 做完先自查再对答案")
     put(c, LM, y, "一、口算（每题 1 分，共 8 分）", 12, bold=True)
-    y -= 7 * mm
-    y = oral_row(c, y, [(1, f"350 {DIV} 5"), (2, f"420 {DIV} 6"), (3, f"280 {DIV} 4")])
-    y = oral_row(c, y, [(4, "150 × 6"), (5, f"540 {DIV} 9"), (6, f"640 {DIV} 8")])
-    y = oral_row(c, y, [(7, f"240 {DIV} 3"), (8, "80 × 7")])
-    # pad third col empty already by only 2 items
-    y -= 1 * mm
+    y -= 6 * mm
+    y = oral_row_tight(c, y, [(1, f"350 {DIV} 5"), (2, f"420 {DIV} 6"), (3, f"280 {DIV} 4")])
+    y = oral_row_tight(c, y, [(4, "150 × 6"), (5, f"540 {DIV} 9"), (6, f"640 {DIV} 8")])
+    y = oral_row_tight(c, y, [(7, f"240 {DIV} 3"), (8, "80 × 7")])
 
     put(c, LM, y, "二、比大小（每题 1 分，共 3 分）", 12, bold=True)
-    y -= 7 * mm
+    y -= 6 * mm
     put(c, LM, y, f"(9) 240 {DIV} 3 ○ 90", 11.5)
     put(c, LM + 55 * mm, y, f"(10) 140 {DIV} 7 ○ 140 {DIV} 2", 11.5)
     put(c, LM + 125 * mm, y, f"(11) 360 {DIV} 4 ○ 80", 11.5)
-    y -= 8 * mm
+    y -= 6.5 * mm
 
     put(c, LM, y, "三、竖式除法（每题 2 分，共 8 分；写验算）", 12, bold=True)
-    y -= 2 * mm
-    box_w, box_h = 44 * mm, 26 * mm
+    y -= 1.2 * mm
+    # 仍保持偏大空格；略收高度给应用题手写行
+    box_w, box_h = 44 * mm, 22 * mm
     gap = 3 * mm
     top = y
     xs = [LM + i * (box_w + gap) for i in range(4)]
@@ -328,22 +336,22 @@ def draw_day5(c):
         [("(12)", "738", "6"), ("(13)", "816", "6"), ("(14)", "945", "7"), ("(15)", "636", "6")]
     ):
         dgrid(c, xs[i], top, lab, a, b, box_w, box_h)
-    y = top - (6 * mm + box_h) - 2.5 * mm
+    y = top - (6 * mm + box_h) - 1.2 * mm
 
     put(c, LM, y, "四、解决问题（共 16 分）", 12, bold=True)
-    y -= 6.5 * mm
+    y -= 4.5 * mm
     apps = [
-        "(16)（3 分）妙妙和 5 名同学共打 306 个气球。平均每人约 50 个吗？先：一共 ____ 人。",
-        "(17)（3 分）家离公司 580 米；走出 170 米忘带证件又回家再去公司，共走多少米？",
-        "(18)（3 分）3 根同样长木棒捆成总长 22 分米，重叠 2 处各 1 分米。每根多长？",
-        "(19)（4 分）空壶+2 杯=550 克；空壶+4 杯=950 克。每杯水？空壶？",
-        "(20)（3 分）2 黄=5 蓝；3 蓝=6 红。1 黄等于几根红？（写出中间桥）",
+        ("(16)（3 分）妙妙和 5 名同学共打 306 个气球。平均每人约 50 个吗？先：一共 ____ 人。", 3),
+        ("(17)（3 分）家离公司 580 米；走出 170 米忘带证件又回家再去公司，共走多少米？", 3),
+        ("(18)（3 分）3 根同样长木棒捆成总长 22 分米，重叠 2 处各 1 分米。每根多长？", 3),
+        ("(19)（4 分）空壶+2 杯=550 克；空壶+4 杯=950 克。每杯水？空壶？", 3),
+        ("(20)（3 分）2 黄=5 蓝；3 蓝=6 红。1 黄等于几根红？（写出中间桥）", 3),
     ]
-    for line in apps:
+    for line, n_lines in apps:
         put(c, LM, y, line, 10)
-        y -= 4.8 * mm
-        y = dash_line(c, y)
-        y -= 0.3 * mm
+        y -= 5 * mm
+        y = answer_block(c, y, n=n_lines, step=8.4 * mm)
+        y -= 1.0 * mm
 
     put(c, LM, y, "得分：______ / 35", 11, bold=True)
     footer(c, 6, f"{FOOT} Day5 小测　五类应用全覆盖")
