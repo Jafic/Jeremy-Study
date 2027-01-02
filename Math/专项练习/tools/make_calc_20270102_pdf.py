@@ -2,7 +2,7 @@
 """生成「纯计算-2027-01-02」A4 打印 PDF（练习 1 页 + 家长答案 1 页）。
 
 练习页不印提示公式或解题提示。
-竖式只印横式，格子留空，数字由孩子自己抄。加减竖式第二行左侧印 + 和 -。
+竖式只印横式，格子留空。数字和运算符号都由孩子自己写，格子上不印 +、-、x，也不印数字。
 复用 make_day2_review_pdf.py 的字体与 ➗ 图片。
 加减乘用 ASCII：+ - x；除号用 U+2797（➗）。
 
@@ -125,7 +125,7 @@ def expr_of(a, op, b):
 
 
 def vempty_arith(c, x, top, label, a, op, b, ncols):
-    """加减乘空竖式：只印横式，格子不印数字。返回占用高度。"""
+    """加减乘空竖式：只印横式和横线，格子不印数字，也不印运算符号。返回占用高度。"""
     cw, ch, carry = 9.3 * mm, 10.4 * mm, 6.0 * mm
     put(c, x, top - 4.0 * mm, f"{label}  {expr_of(a, op, b)}", 11.5, bold=True)
     gx = x + 6.4 * mm
@@ -145,9 +145,6 @@ def vempty_arith(c, x, top, label, a, op, b, ncols):
     line_y = gtop - carry - 2 * ch
     c.line(gx - 5.6 * mm, line_y, gx + ncols * cw, line_y)
     c.setLineWidth(1)
-    if op in ("+", "-"):
-        # 加减竖式：第二行左侧印运算符号，数字仍留空。
-        put(c, gx - 5.2 * mm, line_y + 2.8 * mm, op, 16, bold=True)
     return 6.2 * mm + carry + rows * ch
 
 
