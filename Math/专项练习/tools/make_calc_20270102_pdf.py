@@ -2,7 +2,7 @@
 """生成「纯计算-2027-01-02」A4 打印 PDF（练习 1 页 + 家长答案 1 页）。
 
 练习页不印提示公式或解题提示。
-竖式只印横式，格子留空，数字由孩子自己抄。
+竖式只印横式，格子留空，数字由孩子自己抄。加减竖式第二行左侧印 + 和 -。
 复用 make_day2_review_pdf.py 的字体与 ➗ 图片。
 加减乘用 ASCII：+ - x；除号用 U+2797（➗）。
 
@@ -145,6 +145,9 @@ def vempty_arith(c, x, top, label, a, op, b, ncols):
     line_y = gtop - carry - 2 * ch
     c.line(gx - 5.6 * mm, line_y, gx + ncols * cw, line_y)
     c.setLineWidth(1)
+    if op in ("+", "-"):
+        # 加减竖式：第二行左侧印运算符号，数字仍留空。
+        put(c, gx - 5.2 * mm, line_y + 2.8 * mm, op, 16, bold=True)
     return 6.2 * mm + carry + rows * ch
 
 
